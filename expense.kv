@@ -1,0 +1,49 @@
+# expense.kv
+
+<ExpenseTracker>:
+    orientation: "vertical"
+    padding: 20
+    spacing: 10
+
+    Label:
+        text: "Daily Expense Tracker"
+        font_size: "24sp"
+        bold: True
+        size_hint_y: None
+        height: 50
+
+    Label:
+        text: "Balance: UGX" + str(root.balance)
+        font_size: "20sp"
+        color: 0, 1, 0, 1
+        size_hint_y: None
+        height: 40
+
+    TextInput:
+        id: amount_input
+        hint_text: "Enter amount"
+        input_filter: "float"
+        multiline: False
+        size_hint_y: None
+        height: 40
+
+    BoxLayout:
+        size_hint_y: None
+        height: 50
+        spacing: 10
+
+        Button:
+            text: "Add Income"
+            on_press: root.add_income(amount_input.text)
+            background_color: 0, 1, 0, 1
+
+        Button:
+            text: "Add Expense"
+            on_press: root.add_expense(amount_input.text)
+            background_color: 1, 0, 0, 1
+
+    Label:
+        text: root.message
+        color: 1, 1, 0, 1
+        size_hint_y: None
+        height: 30
